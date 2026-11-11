@@ -26,17 +26,22 @@ vim.pack.add {
 				'https://github.com/neovim/nvim-lspconfig', -- official lsp plugin
 				'https://github.com/vague-theme/vague.nvim', -- colorscheme
 				'https://github.com/nvim-lualine/lualine.nvim', -- bar
-				'https://github.com/nvim-mini/mini.pick' -- fzf/file switcher
+				'https://github.com/nvim-mini/mini.pick', -- fzf/file switcher
+				'https://github.com/gruvw/strudel.nvim', -- strudel integration
+				'https://codeberg.org/MrReason/tidal.nvim', -- tidal cycle intergartion
 }
 
 vim.cmd('colorscheme vague')
 require('lualine').setup()
 require('mini.pick').setup()
 require('mini.icons').setup()
+require('strudel').setup()
+require('tidal').setup()
 
 -- lsp setup
 vim.lsp.enable('clangd')
 vim.lsp.enable('pylsp')
+vim.lsp.enable('marksman')
 
 -- diagnotic
 vim.diagnostic.config({

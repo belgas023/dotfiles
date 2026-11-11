@@ -32,9 +32,21 @@
       "rev": "fd7e7efadddcec3f3d7f3b363a99aa44e7286c65",
       "src": "https://github.com/nvim-mini/mini.pick"
     },
+    "nvim-cmp": {
+      "rev": "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3",
+      "src": "https://github.com/hrsh7th/nvim-cmp"
+    },
     "nvim-lspconfig": {
       "rev": "9ccd58a7949091c0cc2777d4e92a45a209c808c1",
       "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "strudel.nvim": {
+      "rev": "379d48f3250f446bd03cbef21fe1d0686da9f246",
+      "src": "https://github.com/bonzonkim/strudel.nvim"
+    },
+    "tidal.nvim": {
+      "rev": "b9233c1208e3e7e632d767efa94c7f7606245a55",
+      "src": "https://codeberg.org/MrReason/tidal.nvim"
     },
     "vague.nvim": {
       "rev": "8c4643f8a5106dbc492918f86ff6b5c81111ce9a",

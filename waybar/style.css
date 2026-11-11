@@ -1,0 +1,42 @@
+
+*{
+	font-family : JetBrainsMono Nerd Font;
+	font-size : 15px;
+	background: transparent;
+}
+
+window#waybar {
+	background: rgba(0,0,0,0.80);
+	border: 1px solid #7b7b7b;
+}
+
+tooltip {
+	background: rgba(0,0,0,0.80);
+	border: 1px solid #7b7b7b;
+}
+
+#spacer1,
+#spacer2 {
+	padding: 10;
+}
+
+#workspaces,
+#window,
+#pulseaudio,
+#battery,
+#clock {
+	color: #7b7b7b;
+}
+
+#workspaces button {
+	color: #7b7b7b;
+	font-weight: bold;
+}
+
+#workspaces button.active {
+	color: #FFFFFF;
+	font-weight: bold;
+	border-bottom: 1px solid #FFFFFF;
+}
+
+

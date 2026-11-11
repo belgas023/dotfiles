@@ -1,0 +1,170 @@
+```ini
+# ~/.config/dunst/dunstrc
+# Vague theme — monochrome #7b7b7b
+
+[global]
+
+    # ── Layout ──────────────────────────────────────────────
+
+    monitor = 0
+    follow = mouse
+
+    width = 360
+    height = 100
+
+    origin = top-right
+    offset = 18x18
+
+    scale = 0
+
+    notification_limit = 5
+
+
+    # ── Appearance ─────────────────────────────────────────
+
+    font = JetBrainsMono Nerd Font 10
+
+    frame_width = 1
+    frame_color = "#7b7b7b"
+
+    separator_height = 2
+    separator_color = "#7b7b7b"
+
+    corner_radius = 0
+
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 10
+
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+
+    # Vague background
+    background = "#141415"
+
+    # Monochrome foreground
+    foreground = "#7b7b7b"
+
+
+    # ── Text ────────────────────────────────────────────────
+
+    markup = full
+
+    format = "<b>%s</b>\n%b"
+
+    alignment = left
+    vertical_alignment = center
+
+    word_wrap = yes
+    ellipsize = middle
+
+    show_age_threshold = 60
+
+
+    # ── Progress ───────────────────────────────────────────
+
+    progress_bar = true
+    progress_bar_height = 4
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+
+
+    # ── Behavior ────────────────────────────────────────────
+
+    stack_duplicates = true
+    hide_duplicate_count = false
+
+    sticky_history = yes
+    history_length = 20
+
+    ignore_newline = no
+
+    mouse_left_click = close_current
+    mouse_middle_click = do_action
+    mouse_right_click = close_all
+
+
+# ────────────────────────────────────────────────────────────
+# Urgency
+# ────────────────────────────────────────────────────────────
+
+[urgency_low]
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+    timeout = 3
+
+
+[urgency_normal]
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+    timeout = 5
+
+
+[urgency_critical]
+    background = "#1c1c24"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+    timeout = 0
+
+
+# ────────────────────────────────────────────────────────────
+# Applications
+# ────────────────────────────────────────────────────────────
+
+[volume]
+    appname = "pavucontrol"
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+[spotify]
+    appname = "spotify"
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+[discord]
+    appname = "discord"
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+# ────────────────────────────────────────────────────────────
+# System notifications
+# ────────────────────────────────────────────────────────────
+
+[warning]
+    urgency = normal
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+[error]
+    urgency = critical
+    background = "#1c1c24"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+[success]
+    urgency = normal
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+
+
+[info]
+    urgency = normal
+    background = "#141415"
+    foreground = "#7b7b7b"
+    frame_color = "#7b7b7b"
+```
+
