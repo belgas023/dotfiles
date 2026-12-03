@@ -25,10 +25,11 @@ hl.monitor({
 local terminal    = "kitty"
 local menu        = "fuzzel"
 local browser     = "firefox"
-local screenShot  = "screenShot.sh"
+local screenShot  = "slurp | grim -g - - | wl-copy"
 local lastImage   = "last-image.sh"
 local wall        = "wallpaperPicker.sh"
 local volume      = "pavucontrol"
+local traduction  = "~/.local/bin/fuzzel-translate.sh"
 
 
 -------------------
@@ -54,6 +55,7 @@ hl.env("HYPRCURSOR_THEME", "Colloid-Dracula-cursors-dark")
 hl.env("HYPRCURSOR_SIZE", "34")
 hl.env("GTK_THEME", "Adwaita:dark")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
@@ -64,7 +66,7 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
 hl.config({
     general = {
-        gaps_in  = 5,
+        gaps_in  = 3,
         gaps_out = 5,-- 20
 
         border_size = 1,
@@ -81,8 +83,8 @@ hl.config({
         rounding       = 0, -- 5
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.9,
-        inactive_opacity = 0.7,
+        active_opacity   = 0.95,
+        inactive_opacity = 0.80,
 
         shadow = {
             enabled      = false,
@@ -116,8 +118,8 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "border",        enabled = true,  speed = 2, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 2, spring = "easy" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 1,    spring = "easy",         style = "popin 90%" })
 hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1,    bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "windowsMove",   enabled = true,  speed = 2   , bezier = "easeOutQuint" })
@@ -132,7 +134,7 @@ hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "
 hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.7,  bezier = "easeOutQuint", style = "slidevert" })
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.7,  bezier = "easeOutQuint", style = "slidevert" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 2,    bezier = "quick" })
 
 -- layout config
 hl.config({
@@ -193,7 +195,7 @@ hl.config({
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local mainMod = "ALT" -- Sets "Windows" key as main modifier
 
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 
@@ -224,7 +226,9 @@ hl.bind(mainMod .. " + V", hl.dsp.workspace.toggle_special("volume"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(volume))
 
 -- typetest
-hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("tt"))
+-- hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("tt"))
+
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(traduction))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
@@ -269,8 +273,8 @@ hl.bind(mainMod .. " + SHIFT + ccedilla",   hl.dsp.window.move({ workspace = 9 }
 hl.bind(mainMod .. " + SHIFT + agrave",     hl.dsp.window.move({ workspace = 10 }))
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("steam"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:steam" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -314,6 +318,18 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "floating lutris",
+	match = {class = "net.lutris.Lutris"},
+    float = true,
+})
+
+hl.window_rule({
+	name = "floating for  screen sharing",
+	match = {class = "hyprland-share-picker"},
+    float = true,
+})
+
+hl.window_rule({
 	name = "discord on workspace 3",
 	match = {class = "discord"},
 	workspace = 3,
@@ -326,6 +342,15 @@ hl.window_rule({
 	-- workspace = "special:volume",
 	center = true,
 	size = {1000, 650},
+})
+
+hl.window_rule({
+	name = "steam",
+	match = {title = "Steam"},
+    workspace = "special:steam",
+	size = {1996,1152},
+	pseudo = true,
+	opacity = "override 1"
 })
 
 hl.window_rule({
@@ -428,7 +453,6 @@ hl.window_rule({
 hl.workspace_rule({
 	workspace = "special:volume",
 	layout = "dwindle",
-	gaps_out = 30,
 })
 
 ---------------------
