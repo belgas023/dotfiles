@@ -52,6 +52,10 @@
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "nvim-web-devicons": {
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
     "strudel.nvim": {
       "rev": "379d48f3250f446bd03cbef21fe1d0686da9f246",
       "src": "https://github.com/bonzonkim/strudel.nvim"

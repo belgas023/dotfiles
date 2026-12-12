@@ -1,5 +1,6 @@
 require('autocompletion')
 
+
 -- general options
 vim.o.number = true -- line number
 vim.o.relativenumber = true -- relative line number
@@ -25,6 +26,7 @@ vim.o.pumborder = 'single'
 -- plugin management
 vim.pack.add {
 	'https://github.com/nvim-mini/mini.icons', -- icons
+	'https://github.com/nvim-tree/nvim-web-devicons', -- more icons
 	'https://github.com/neovim/nvim-lspconfig', -- official lsp plugin
 	'https://github.com/vague-theme/vague.nvim', -- colorscheme
 	'https://github.com/nvim-lualine/lualine.nvim', -- bar
@@ -35,7 +37,12 @@ vim.pack.add {
 
 vim.cmd('colorscheme vague')
 
-require('lualine').setup()
+require('lualine').setup({
+	options = {
+		section_separators = { left = '', right = '' },
+  		component_separators = { left = '|', right = '|' },
+	}
+})
 require('mini.pick').setup()
 require('mini.icons').setup()
 require('ibl').setup()
@@ -46,31 +53,19 @@ vim.lsp.enable('clangd')
 vim.lsp.enable('pylsp')
 vim.lsp.enable('marksman')
 vim.lsp.enable('tinymist')
-
---require("nvim-treesitter").install({
---    "lua",
---    "vim",
---    "vimdoc",
---    "bash",
---    "json",
---    "python",
---    "javascript",
---    "typescript",
---    "html",
---    "css",
---	"typst",
---	"c",
---})
-
--- diagnotic
-vim.diagnostic.config({
-	virtual_text = true,
-	virtual_lines = true
-})
+vim.lsp.enable('basedpyright')
+vim.lsp.enable('pyright')
 
 -- keymaps
 vim.keymap.set('n', 'Q', '<cmd>Pick files<CR>')
-vim.keymap.set('n', 'W', '<cmd>lua vim.diagnostic.open_float()<CR>')
+
+local enable = false
+vim.keymap.set('n', '<C-w>',function()
+	enable = not enable
+	vim.diagnostic.config({
+		virtual_text = enable,
+		virtual_lines = enable}) end, { nowait = true })
+
 vim.keymap.set('i', '<C-j>', function() 
 	vim.lsp.completion.get()
 end)
